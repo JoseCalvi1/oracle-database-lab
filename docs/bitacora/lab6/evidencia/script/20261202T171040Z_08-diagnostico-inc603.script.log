@@ -1,3 +1,5 @@
+== EVIDENCIA alumno=E001 hora=2026-12-02T17:10:40Z origen=08-diagnostico-inc603
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-02T16:37:26 scn=12364386
 == 1. ¿Quién espera, en qué y por culpa de quién? ==
 == 2. ¿Por qué fila exacta? ==
 == 3. Los bloqueos: quién TIENE el TX (lmode 6, block 1) y quién lo PIDE (request 6) ==

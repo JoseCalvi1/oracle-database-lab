@@ -1,3 +1,5 @@
+== EVIDENCIA alumno=E001 hora=2026-12-02T17:10:40Z origen=09-verificacion-final
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-02T16:37:26 scn=12364388
 == Parte A · Punto de partida ==
   [OK]    copia backups/20261202T162457Z_lab6-inicio íntegra
   [OK]    CDB abierta y en ARCHIVELOG (herencia del Lab 5) (READWRITE/ARCHIVELOG)
@@ -55,17 +57,6 @@
   [OK]    ningún archivo de agente de IA (.claude/, CLAUDE.md, AGENTS.md, .cursor/…)
   [OK]    ningún commit con firma o coautor de IA (lab5-final..HEAD)
   [OK]    respuestas sin marcas de texto generado
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170749Z_01-turno.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170749Z_02-parametros.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170749Z_03-servicio.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_04-deltas.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_05-almacenamiento.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_05-hwm-shrink.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_07-objetos.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_08-diagnostico-inc601.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_08-diagnostico-inc602.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_08-diagnostico-inc603.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_08-validacion-inc601.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
-  [FALLO] docs/bitacora/lab6/evidencia/script/20261202T170750Z_09-verificacion-final.script.log: sin cabecera de evidencia  -> D6: vuelve a generar esa evidencia en tu entorno
+  [OK]    30 evidencias con tu cabecera (E001) y una sola base de datos
 
-RESULTADO: 12 FALLO(S). Corrige antes de abrir el PR.
+RESULTADO: TODO OK. Lab 6 listo para entregar.

@@ -1,3 +1,5 @@
+== EVIDENCIA alumno=E001 hora=2026-12-02T17:10:39Z origen=04-deltas
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-02T16:37:26 scn=12364379
 == 1. Tasas ya calculadas por MMON para ESTA PDB (V$CON_SYSMETRIC, último minuto) ==
 (V$SYSMETRIC son las de la instancia: dentro de una PDB sale vacía)
 == 2. Acumulados desde el arranque: sin el "desde cuándo" no significan nada ==
