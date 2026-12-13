@@ -1,5 +1,5 @@
-== EVIDENCIA alumno=E001 hora=2026-12-13T09:50:16Z origen=09-verificacion-final
-== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-13T08:35:27 scn=13407026
+== EVIDENCIA alumno=E001 hora=2026-12-13T09:54:24Z origen=09-verificacion-final
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-13T08:35:27 scn=13407198
 == Parte A · Punto de partida ==
   [OK]    copia backups/20261213T083107Z_lab7-inicio íntegra
   [OK]    CDB abierta y en ARCHIVELOG (herencia del Lab 5) (READWRITE/ARCHIVELOG)
