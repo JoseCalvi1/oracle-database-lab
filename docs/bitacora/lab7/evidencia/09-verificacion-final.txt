@@ -1,0 +1,40 @@
+== EVIDENCIA alumno=E001 hora=2026-12-13T09:42:36Z origen=09-verificacion-final
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-13T08:35:27 scn=13405954
+== Parte A · Punto de partida ==
+  [OK]    copia backups/20261213T083107Z_lab7-inicio íntegra
+  [OK]    CDB abierta y en ARCHIVELOG (herencia del Lab 5) (READWRITE/ARCHIVELOG)
+  [OK]    FREEPDB1 abierta (READWRITE)
+  [OK]    kit: scripts/t6/caso.sh
+  [OK]    kit: scripts/t6/t6.sh
+  [OK]    kit: scripts/t6/incidente.sh
+  [OK]    kit: scripts/t6/instalar.sh
+  [OK]    kit: scripts/t6/casos.tsv
+  [OK]    banco T6 (esquemas T6 y T6_APP) (2)
+  [OK]    FRA al 16 %
+== Partes B a F · Los 10 casos ★ (seis fases cada uno y validar sin FALLO) ==
+  [OK]    C01: seis fases y validación correcta (3 OK)
+  [OK]    C03: seis fases y validación correcta (3 OK)
+  [OK]    C04: seis fases y validación correcta (4 OK)
+  [OK]    C07: seis fases y validación correcta (3 OK)
+  [OK]    C08: seis fases y validación correcta (3 OK)
+  [OK]    C12: seis fases y validación correcta (3 OK)
+  [OK]    C13: seis fases y validación correcta (4 OK)
+  [OK]    C14: seis fases y validación correcta (3 OK)
+  [OK]    C17: seis fases y validación correcta (5 OK)
+  [OK]    C18: seis fases y validación correcta (4 OK)
+  [OK]    línea base registrada en T6.LINEA_BASE (3 medidas)
+== Parte G · Tus tres incidentes ==
+  [OK]    INC-605: roto y arreglado (3 OK, 20261213T093849Z_INC-605_verificar.txt)
+  [OK]    INC-607: roto y arreglado (4 OK, 20261213T093851Z_INC-607_verificar.txt)
+  [OK]    INC-609: roto y arreglado (4 OK, 20261213T093854Z_INC-609_verificar.txt)
+  [OK]    sin trazas activas olvidadas (0)
+  [OK]    sin parámetros del optimizador cambiados en la PDB (0)
+  [OK]    objetos inválidos en T6 (0)
+== Parte H · Respuestas, Git y uso de IA ==
+  [OK]    respuestas en docs/bitacora/lab7-respuestas.md
+  [OK]    config/.env fuera de Git
+  [OK]    scripts/t6/salidas fuera de Git
+  [FALLO] hay archivos de la base o trazas en Git  -> repasa .gitignore
+  [OK]    login.sql con tu código (prompt de SQLcl)
+
+RESULTADO: 3 FALLO(S). Corrige antes de abrir el PR.
