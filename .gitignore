@@ -14,3 +14,4 @@ scripts/t6/salidas/
 *.prf
 arc/
 *.dmp
+*.ora
