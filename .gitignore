@@ -5,3 +5,10 @@ CLAUDE.md
 AGENTS.md
 .cursor/
 scripts/t6/salidas/
+*.dbf
+*.ctl
+*.arc
+*.bkp
+*.trc
+*.trm
+*.prf

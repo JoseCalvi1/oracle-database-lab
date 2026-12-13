@@ -1,5 +1,5 @@
-== EVIDENCIA alumno=E001 hora=2026-12-13T09:42:36Z origen=09-verificacion-final
-== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-13T08:35:27 scn=13405954
+== EVIDENCIA alumno=E001 hora=2026-12-13T09:46:42Z origen=09-verificacion-final
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-13T08:35:27 scn=13406873
 == Parte A · Punto de partida ==
   [OK]    copia backups/20261213T083107Z_lab7-inicio íntegra
   [OK]    CDB abierta y en ARCHIVELOG (herencia del Lab 5) (READWRITE/ARCHIVELOG)
@@ -36,5 +36,12 @@
   [OK]    scripts/t6/salidas fuera de Git
   [FALLO] hay archivos de la base o trazas en Git  -> repasa .gitignore
   [OK]    login.sql con tu código (prompt de SQLcl)
+  [OK]    código de alumno E001 en config/.env
+  [OK]    docs/bitacora/lab7-ia.md con 1 entrada(s) declarada(s)
+  [OK]    primera línea: «He leído la política de uso de IA de la asignatura.»
+  [OK]    ningún archivo de agente de IA (.claude/, CLAUDE.md, AGENTS.md, .cursor/…)
+  [OK]    ningún commit con firma o coautor de IA (lab6-final..HEAD)
+  [OK]    respuestas sin marcas de texto generado
+  [OK]    81 evidencias con tu cabecera (E001) y una sola base de datos
 
-RESULTADO: 3 FALLO(S). Corrige antes de abrir el PR.
+RESULTADO: 1 FALLO(S). Corrige antes de abrir el PR.
