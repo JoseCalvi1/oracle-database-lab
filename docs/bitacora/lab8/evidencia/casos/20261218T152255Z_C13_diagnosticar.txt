@@ -1,0 +1,49 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:22:55Z origen=t8/C13_diagnosticar
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:14:14 scn=14426679
+
+==================== C13 · diagnosticar · 1) ROLLBACK TO SAVEPOINT deshace solo lo posterior y la transacción SIGUE abierta ====================
+  1.9  S1  | ERROR:
+  1.9  S1  | ORA-01017: invalid credential or not authorized; logon denied
+  1.9  S1  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  2.0  S1  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  2.0  S1  | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+
+==================== C13 · diagnosticar · 2) ROLLBACK TO suelta el bloqueo de la 502, pero quien YA esperaba sigue esperando ====================
+  3.4  S1  | ERROR:
+  3.4  S1  | ORA-01017: invalid credential or not authorized; logon denied
+  3.4  S1  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  3.4  S1  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  3.4  S1  | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+  4.7  S2  | ERROR:
+  4.7  S2  | ORA-01017: invalid credential or not authorized; logon denied
+  4.7  S2  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  4.7  S2  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  4.7  S2  | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+  8.0  DBA | SQL> -- tras el ROLLBACK TO de S1 (segundo 4): ¿quién sigue esperando y a quién?
+  8.0  DBA | SQL> SELECT sid, event, blocking_session AS bloqueador FROM v$session
+  8.0  DBA |   2  WHERE  username = 'U8' AND event LIKE 'enq: TX%';
+  8.0  DBA | no rows selected
+  9.5  S3  | ERROR:
+  9.5  S3  | ORA-01017: invalid credential or not authorized; logon denied
+  9.5  S3  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  9.6  S3  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  9.6  S3  | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+
+==================== C13 · diagnosticar · 3) LOCK TABLE: el UPDATE tiene la tabla en modo RX(3); SHARE choca, ROW SHARE convive ====================
+ 10.9  DBA | SQL> COLUMN tabla FORMAT A8
+ 10.9  DBA | SQL> COLUMN lmode FORMAT A6
+ 10.9  DBA | SQL> SELECT l.sid, o.object_name AS tabla,
+ 10.9  DBA |   2         DECODE(l.lmode, 2, 'RS(2)', 3, 'RX(3)', 4, 'S(4)', 5, 'SRX(5)', 6, 'X(6)', l.lmode) AS lmode
+ 10.9  DBA |   3  FROM   v$lock l JOIN dba_objects o ON o.object_id = l.id1
+ 10.9  DBA |   4  WHERE  l.type = 'TM' AND o.owner = 'U8' AND o.object_name = 'CUENTA';
+ 11.0  S1  | ERROR:
+ 11.0  DBA | no rows selected
+ 11.0  S1  | ORA-01017: invalid credential or not authorized; logon denied
+ 11.0  S1  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+ 11.0  S1  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+ 11.0  S1  | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+ 12.5  S3  | ERROR:
+ 12.5  S3  | ORA-01017: invalid credential or not authorized; logon denied
+ 12.5  S3  | Help: https://docs.oracle.com/error-help/db/ora-01017/
+ 12.5  S3  | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+ 12.5  S3  | Help: https://docs.oracle.com/error-help/db/sp2-0751/

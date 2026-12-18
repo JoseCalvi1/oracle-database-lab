@@ -1,0 +1,10 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:22:41Z origen=t8/C13_entender
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:14:14 scn=14426656
+
+==================== C13 · entender · el pago de 100 € de la 501 a la 502 con 2 € de comisión a la 503 ====================
+  2.2  APP | ERROR:
+  2.2  APP | ORA-01017: invalid credential or not authorized; logon denied
+  2.2  APP | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  2.2  APP | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  2.2  APP | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+  2.2       -- La comisión no se pudo cobrar (CHECK saldo >= 0) y el ROLLBACK se llevó también el pago: 501 y 502 siguen en 1000
