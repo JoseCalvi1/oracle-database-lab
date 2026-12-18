@@ -19,3 +19,12 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Recuperar el esquema U8 en FREEPDB1 sin tocar la lógica del caso
 - **Qué hace (con mis palabras; línea a línea si es SQL corto):** Verifica si el usuario U8 existe en la PDB y recrea el banco de pruebas con caso8 --preparar para poder repetir C13 con evidencias válidas.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/casos/20261218T152543Z_00_preparar.txt
+
+## Entrada 3
+- **Herramienta:** Gemini
+- **Prompt (literal, copiado tal cual):** ¿Cómo diferencio ORA-01555 y ORA-30036, qué implica la recuperación tras SHUTDOWN ABORT y qué debo revisar al cerrar C05, C06, C12 y C15?
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** no aplica (lectura de salidas y tiempos de espera de caso8 en Parte C)
+- **Dónde lo usé (parte, script o pregunta):** Parte C (C05, C06, C12 y C15)
+- **Propósito (para qué lo necesitaba):** Confirmar el comportamiento del undo, la espera normal del STARTUP tras SHUTDOWN ABORT y el cierre de flashback/undo
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** Me ayuda a comprobar que lo que veo en consola encaja con el undo activo, el crash recovery y la vuelta a UNDOTBS1 antes de dar la parte por buena.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/casos/20261218T155301Z_C15_observar.txt
