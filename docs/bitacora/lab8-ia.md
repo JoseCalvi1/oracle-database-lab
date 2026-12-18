@@ -10,3 +10,12 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Desbloquear errores de entorno/Git y contrastar la lectura de bloqueos, esperas y consistencia
 - **Qué hace (con mis palabras; línea a línea si es SQL corto):** Me sirve como apoyo para orientar el diagnóstico de cada caso antes de redactar mis respuestas con mis propios datos y evidencias.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/casos/20261218T153538Z_C14_observar.txt
+
+## Entrada 2
+- **Herramienta:** Gemini
+- **Prompt (literal, copiado tal cual):** Al lanzar C13 me fallan los scripts con ORA-00942 y ORA-01017 en U8, ¿cómo lo compruebo y lo recupero?
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** no aplica (comprobación de usuario U8 y reejecución de caso8 --preparar)
+- **Dónde lo usé (parte, script o pregunta):** Parte B, arranque de C13
+- **Propósito (para qué lo necesitaba):** Recuperar el esquema U8 en FREEPDB1 sin tocar la lógica del caso
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** Verifica si el usuario U8 existe en la PDB y recrea el banco de pruebas con caso8 --preparar para poder repetir C13 con evidencias válidas.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/casos/20261218T152543Z_00_preparar.txt
