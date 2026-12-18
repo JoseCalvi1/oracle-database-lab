@@ -1,0 +1,24 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:35:23Z origen=t8/C14_provocar
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:14:14 scn=14432336
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> UPDATE u8.cuenta SET saldo = 1000 WHERE id_cuenta = 1;
+
+1 row updated.
+
+SYS@FREE> COMMIT;
+
+Commit complete.
+
+SYS@FREE> SELECT COUNT(*) AS cuentas, SUM(saldo) AS total FROM u8.cuenta;
+
+   CUENTAS      TOTAL
+---------- ----------
+     10001    9999300
+
+1 row selected.
+
+SYS@FREE> Disconnected from Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free

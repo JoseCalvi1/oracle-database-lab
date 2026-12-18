@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:23:00Z origen=t8/C13_validar
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:14:14 scn=14426687
+
+==================== C13 · validar · el pago de 100 € con la comisión a la 503 (a cero) ====================
+  1.6  APP | ERROR:
+  1.6  APP | ORA-01017: invalid credential or not authorized; logon denied
+  1.6  APP | Help: https://docs.oracle.com/error-help/db/ora-01017/
+  1.6  APP | SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+  1.6  APP | Help: https://docs.oracle.com/error-help/db/sp2-0751/
+FALLO saldo de la 501 (1000 - 100): hay 'ERR', se esperaba '900'
+FALLO saldo de la 502 (1000 + 100): hay 'ERR', se esperaba '1100'
+FALLO saldo de la 503 (la comisión no se cobra): hay 'ERR', se esperaba '0'
+FALLO comisiones pendientes registradas: hay 'ERR', se esperaba '1'
+FALLO L8_PAGAR usa SAVEPOINT: hay '0', se esperaba '2'
