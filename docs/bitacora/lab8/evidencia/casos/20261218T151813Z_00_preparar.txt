@@ -1,0 +1,317 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:18:13Z origen=t8/00_preparar
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:14:14 scn=14425618
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF FEEDBACK OFF
+BEGIN DBMS_SESSION.SLEEP(2); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'DBMS_SESSION.SLEEP' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
+ALTER SYSTEM SET max_idle_blocker_time = 0
+*
+ERROR at line 1:
+ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+Help: https://docs.oracle.com/error-help/db/ora-01219/
+
+ALTER SYSTEM SET undo_retention = 900
+*
+ERROR at line 1:
+ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+Help: https://docs.oracle.com/error-help/db/ora-01219/
+
+ALTER SYSTEM SET undo_tablespace = UNDOTBS1
+*
+ERROR at line 1:
+ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+Help: https://docs.oracle.com/error-help/db/ora-01219/
+
+BEGIN DBMS_SESSION.SLEEP(2); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'DBMS_SESSION.SLEEP' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
+  FOR t IN (SELECT tablespace_name FROM dba_tablespaces WHERE tablespace_name IN ('UNDO_U8', 'UNDO_L8', 'UNDO_L8B')) LOOP
+                                        *
+ERROR at line 2:
+ORA-06550: line 2, column 41:
+PL/SQL: ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+ORA-06550: line 2, column 13:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 3, column 51:
+PLS-00364: loop index variable 'T' use is invalid
+ORA-06550: line 3, column 11:
+PL/SQL: Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
+  FOR t IN (SELECT DISTINCT table_name FROM dba_tab_cols WHERE owner = 'U8' AND reservable_column = 'YES') LOOP
+                                            *
+ERROR at line 3:
+ORA-06550: line 3, column 45:
+PL/SQL: ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+ORA-06550: line 3, column 13:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 4, column 44:
+PLS-00364: loop index variable 'T' use is invalid
+ORA-06550: line 4, column 5:
+PL/SQL: Statement ignored
+ORA-06550: line 6, column 34:
+PL/SQL: ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+ORA-06550: line 6, column 13:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 9, column 41:
+PL/SQL: ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+ORA-06550: line 9, column 13:
+PL/SQL: SQL Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
+SYS@FREE> CREATE TABLESPACE tbs_u8 DATAFILE 'tbs_u8_01.dbf' SIZE 200M AUTOEXTEND ON NEXT 50M MAXSIZE 2G;
+CREATE TABLESPACE tbs_u8 DATAFILE 'tbs_u8_01.dbf' SIZE 200M AUTOEXTEND ON NEXT 50M MAXSIZE 2G
+*
+ERROR at line 1:
+ORA-01219: Database or pluggable database not open. Queries allowed on fixed tables or views only.
+Help: https://docs.oracle.com/error-help/db/ora-01219/
+
+SYS@FREE> CREATE USER u8 IDENTIFIED BY "&PWD_DEMO" DEFAULT TABLESPACE tbs_u8 QUOTA UNLIMITED ON tbs_u8;
+CREATE USER u8 IDENTIFIED BY "Demo_U8#2026x" DEFAULT TABLESPACE tbs_u8 QUOTA UNLIMITED ON tbs_u8
+*
+ERROR at line 1:
+ORA-00959: tablespace 'TBS_U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00959/
+
+SYS@FREE> GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE PROCEDURE, CREATE SEQUENCE TO u8;
+GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE PROCEDURE, CREATE SEQUENCE TO u8
+                                                                                      *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$transaction TO u8;
+GRANT SELECT ON v_$transaction TO u8
+                                  *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$database TO u8;
+GRANT SELECT ON v_$database TO u8
+                               *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$session TO u8;
+GRANT SELECT ON v_$session TO u8
+                              *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$mystat TO u8;
+GRANT SELECT ON v_$mystat TO u8
+                             *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$statname TO u8;
+GRANT SELECT ON v_$statname TO u8
+                               *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$sql_plan_statistics_all TO u8;
+GRANT SELECT ON v_$sql_plan_statistics_all TO u8
+                                              *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$sql TO u8;
+GRANT SELECT ON v_$sql TO u8
+                          *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT SELECT ON v_$sql_plan TO u8;
+GRANT SELECT ON v_$sql_plan TO u8
+                               *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> GRANT EXECUTE ON dbms_lock TO u8;
+GRANT EXECUTE ON dbms_lock TO u8
+                              *
+ERROR at line 1:
+ORA-01917: user or role 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01917/
+
+SYS@FREE> SET ECHO OFF
+CREATE TABLE u8.cliente (
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+CREATE TABLE u8.cuenta (
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+CREATE TABLE u8.movimiento (
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+INSERT INTO u8.cliente
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CLIENTE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+INSERT INTO u8.cuenta (id_cuenta, id_cliente, titular, saldo)
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CUENTA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+UPDATE u8.cuenta SET titular = 'Ana'   WHERE id_cuenta = 1
+          *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CUENTA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+UPDATE u8.cuenta SET titular = 'Bruno' WHERE id_cuenta = 2
+          *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CUENTA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+UPDATE u8.cuenta SET titular = 'Carla' WHERE id_cuenta = 3
+          *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CUENTA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+INSERT /*+ APPEND */ INTO u8.movimiento (id_cuenta, importe, concepto, fecha, relleno)
+                             *
+ERROR at line 1:
+ORA-00942: table or view "U8"."MOVIMIENTO" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+Commit complete.
+
+CREATE TABLE u8.pago_pendiente (id_pago NUMBER PRIMARY KEY, id_cuenta NUMBER, importe NUMBER(12,2), estado VARCHAR2(10))
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+INSERT INTO u8.pago_pendiente SELECT level, level, 10 * level, 'PENDIENTE' FROM dual CONNECT BY level <= 6
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."PAGO_PENDIENTE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+CREATE TABLE u8.guardia (medico VARCHAR2(10) PRIMARY KEY, de_guardia CHAR(1) NOT NULL, nota CHAR(2000) DEFAULT 'x' NOT NULL)
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+INSERT INTO u8.guardia (medico, de_guardia) VALUES ('ALBA', 'S')
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."GUARDIA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+INSERT INTO u8.guardia (medico, de_guardia) SELECT 'X' || level, 'N' FROM dual CONNECT BY level <= 4
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."GUARDIA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+INSERT INTO u8.guardia (medico, de_guardia) VALUES ('BRUNO', 'S')
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."GUARDIA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+DELETE FROM u8.guardia WHERE medico LIKE 'X%'
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."GUARDIA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+Commit complete.
+
+CREATE TABLE u8.l8_inc_registro (inc VARCHAR2(8), alumno VARCHAR2(4), semilla NUMBER, roto DATE DEFAULT SYSDATE, detalle VARCHAR2(200))
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+CREATE TABLE u8.l8_stock (id_producto NUMBER CONSTRAINT pk_l8_stock PRIMARY KEY, producto VARCHAR2(30) NOT NULL,
+*
+ERROR at line 1:
+ORA-01918: user 'U8' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01918/
+
+INSERT INTO u8.l8_stock VALUES (1, 'Entradas concierto', 100)
+               *
+ERROR at line 1:
+ORA-00942: table or view "U8"."L8_STOCK" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+Commit complete.
+
+BEGIN DBMS_STATS.GATHER_SCHEMA_STATS('U8'); END;
+
+*
+ERROR at line 1:
+ORA-20000: Schema "U8" does not exist or insufficient privileges
+ORA-06512: at "SYS.DBMS_STATS", line 46821
+ORA-06512: at "SYS.DBMS_STATS", line 46776
+ORA-06512: at "SYS.DBMS_STATS", line 9290
+ORA-06512: at "SYS.DBMS_STATS", line 46660
+ORA-06512: at "SYS.DBMS_STATS", line 46807
+ORA-06512: at line 1
+
+SYS@FREE> SELECT table_name, num_rows FROM dba_tables WHERE owner = 'U8' ORDER BY table_name;
+
+no rows selected
+
+SYS@FREE> SELECT id_cuenta, titular, saldo FROM u8.cuenta WHERE id_cuenta <= 3 ORDER BY 1;
+SELECT id_cuenta, titular, saldo FROM u8.cuenta WHERE id_cuenta <= 3 ORDER BY 1
+                                         *
+ERROR at line 1:
+ORA-00942: table or view "U8"."CUENTA" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+SYS@FREE> SELECT COUNT(*) AS l8_listo FROM u8.l8_stock;
+SELECT COUNT(*) AS l8_listo FROM u8.l8_stock
+                                    *
+ERROR at line 1:
+ORA-00942: table or view "U8"."L8_STOCK" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+SYS@FREE> Disconnected from Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+FALLO Banco U8 con errores: mira salidas/00_preparar.txt

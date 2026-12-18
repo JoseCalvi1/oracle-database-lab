@@ -15,3 +15,4 @@ scripts/t6/salidas/
 arc/
 *.dmp
 *.ora
+scripts/t8/salidas/
