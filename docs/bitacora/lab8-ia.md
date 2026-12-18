@@ -28,3 +28,12 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Confirmar el comportamiento del undo, la espera normal del STARTUP tras SHUTDOWN ABORT y el cierre de flashback/undo
 - **Qué hace (con mis palabras; línea a línea si es SQL corto):** Me ayuda a comprobar que lo que veo en consola encaja con el undo activo, el crash recovery y la vuelta a UNDOTBS1 antes de dar la parte por buena.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/casos/20261218T155301Z_C15_observar.txt
+
+## Entrada 4
+- **Herramienta:** Gemini
+- **Prompt (literal, copiado tal cual):** ¿Cómo diagnostico y resuelvo INC-803 (baja de cuenta bloqueada) e INC-804 (ORA-01555 en el informe de cierre) tras ejecutar incidente8 --mios?
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** consultas de bloqueo en v$locked_object/v$session, KILL SESSION de la sesión bloqueadora, CREATE INDEX ONLINE y ajuste de undo_retention/AUTOEXTEND
+- **Dónde lo usé (parte, script o pregunta):** Parte D (incidentes INC-803 e INC-804)
+- **Propósito (para qué lo necesitaba):** Identificar la sesión bloqueadora sin perder el foco en la FK sin índice y corregir ambos parámetros del undo para pasar la verificación
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** Localiza la sesión que retenía MOVIMIENTO, crea el índice ONLINE sobre la FK para borrar la cuenta 10101 y sube UNDO_RETENTION junto con la autoextensión del undo para que el informe de 21 minutos termine sin ORA-01555.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** docs/bitacora/lab8/evidencia/incidentes/20261218T160947Z_INC-804_verificar.txt

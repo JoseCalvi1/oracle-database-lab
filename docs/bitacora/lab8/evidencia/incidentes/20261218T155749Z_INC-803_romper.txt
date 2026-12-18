@@ -1,0 +1,4 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T15:57:49Z origen=t8/INC-803_romper
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:49:21 scn=15439598
+== INC-803 · romper · alumno E001 · semilla 1
+Roto: la baja de la cuenta 10101 no termina.

@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E001 hora=2026-12-18T16:06:21Z origen=t8/INC-803_verificar
+== EVIDENCIA contenedor=b753678e408f dbid=1509902213 arranque=2026-12-18T15:49:21 scn=15444663
+== INC-803 · verificar · alumno E001 · semilla 1
+OK    Incidente INC-803 roto para E001 (semilla 1) el 2026-12-18 15:57 · baja de la cuenta 10101
+OK    índice que empieza por MOVIMIENTO.ID_CUENTA (la FK) (1)
+FALLO sesiones esperando (enq: TX o TM): hay '1', se esperaba '0'
+FALLO la cuenta 10101 está dada de baja (borrada): hay '1', se esperaba '0'
